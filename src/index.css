@@ -154,6 +154,21 @@ body {
   }
 }
 
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.course-panel-enter {
+  animation: panelEnter 180ms ease-out both;
+}
+
 .iso-flow {
   stroke-dasharray: 6 8;
   animation: flowDash 1.15s linear infinite;
@@ -207,6 +222,7 @@ body.sim-paused .iso-conveyor {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .course-panel-enter,
   .iso-flow,
   .iso-steam-1,
   .iso-steam-2,

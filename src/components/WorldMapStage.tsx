@@ -8,6 +8,7 @@ import {
 } from '../data/worldEmissions';
 import { MapScope, MapScopeNav } from './MapScopeNav';
 import { RotateCcw } from 'lucide-react';
+import { formatMt } from '../utils/format';
 
 interface WorldMapStageProps {
   module: Module;
@@ -22,12 +23,6 @@ interface WorldMapStageProps {
   onHoverItem: (itemId: string | null) => void;
 }
 
-function formatWorldMt(val: number): string {
-  return val.toLocaleString('fr-FR', {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
-}
 
 export const WorldMapStage: React.FC<WorldMapStageProps> = ({
   module,
@@ -106,7 +101,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
       </div>
 
       <p className="mt-0.5 text-[13.5px] text-[#6f6961] dark:text-[#a69e92] max-w-[72ch]">
-        Répartition des {formatWorldMt(totalMt)} {WORLD_EMISSIONS_RAW.unite} par grande région géographique et transport maritime et aérien international.
+        Répartition des {formatMt(totalMt, 1)} {WORLD_EMISSIONS_RAW.unite} par grande région géographique et transport maritime et aérien international.
       </p>
 
       {/* Indicateurs & Bouton Vue mondiale */}
@@ -126,7 +121,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
               Émissions CO₂
             </div>
             <div className="font-mono-tech text-[14px] font-bold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums leading-snug">
-              {formatWorldMt(displayedMt)}
+              {formatMt(displayedMt, 1)}
               <span className="ml-1 text-[11px] font-normal text-[#6f6961] dark:text-[#a69e92]">
                 Mt CO₂
               </span>
@@ -255,7 +250,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
             const fill = isFocusedOrSelected ? tone.hoverFill : tone.fill;
             const opacity = hasSelection && !isSelected && !isHovered ? 0.54 : 1;
 
-            const pillText = `${item.mapLabel} · ${formatWorldMt(item.emissions_mt_co2)} Mt`;
+            const pillText = `${item.mapLabel} · ${formatMt(item.emissions_mt_co2, 1)} Mt`;
             const pillW = Math.max(142, pillText.length * 6.0 + 34);
             const [cx, cy] = item.calloutPos;
             const [ax, ay] = item.anchor;
@@ -289,7 +284,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
                 tabIndex={0}
                 role="button"
                 aria-pressed={isSelected}
-                aria-label={`${item.region} : ${formatWorldMt(item.emissions_mt_co2)} Mt CO₂`}
+                aria-label={`${item.region} : ${formatMt(item.emissions_mt_co2, 1)} Mt CO₂`}
                 className="cursor-pointer outline-none focus-visible:[&_.world-focus-halo]:opacity-100"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -297,7 +292,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
                 }}
                 onMouseEnter={() => onHoverItem(item.id)}
                 onMouseLeave={() => onHoverItem(null)}
-                onFocus={() => onHoverItem(item.id)}
+                onFocus={() => onSelectItem(item.id)}
                 onBlur={() => onHoverItem(null)}
                 onKeyDown={(e) => handleKeyDown(e, index, item.id)}
                 style={{ opacity, transition: 'opacity 160ms ease' }}
@@ -486,7 +481,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
                       fontWeight: 700,
                     }}
                   >
-                    {formatWorldMt(item.emissions_mt_co2)} Mt
+                    {formatMt(item.emissions_mt_co2, 1)} Mt
                   </text>
                 </g>
               </g>
@@ -518,7 +513,7 @@ export const WorldMapStage: React.FC<WorldMapStageProps> = ({
           </span>
         </div>
         <span className="font-mono-tech text-[11.5px] font-semibold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums">
-          Total mondial ({WORLD_EMISSIONS_RAW.annee}) : {formatWorldMt(totalMt)} Mt CO₂
+          Total mondial ({WORLD_EMISSIONS_RAW.annee}) : {formatMt(totalMt, 1)} Mt CO₂
         </span>
       </div>
     </section>

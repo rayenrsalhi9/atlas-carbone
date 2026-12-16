@@ -8,6 +8,7 @@ import {
 } from '../data/tunisiaEmissions';
 import { MapScope, MapScopeNav } from './MapScopeNav';
 import { RotateCcw } from 'lucide-react';
+import { formatMt } from '../utils/format';
 
 interface TunisiaMapStageProps {
   module: Module;
@@ -26,9 +27,6 @@ function formatGwh(val: number): string {
   return val.toLocaleString('fr-FR');
 }
 
-function formatMt(val: number): string {
-  return val.toFixed(2);
-}
 
 export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
   module,
@@ -126,7 +124,7 @@ export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
               Émissions CO₂
             </div>
             <div className="font-mono-tech text-[14px] font-bold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums leading-snug">
-              {formatMt(displayedMt)}
+              {formatMt(displayedMt, 2)}
               <span className="ml-1 text-[11px] font-normal text-[#6f6961] dark:text-[#a69e92]">
                 Mt CO₂
               </span>
@@ -259,7 +257,7 @@ export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
             const opacity = hasSelection && !isSelected && !isHovered ? 0.58 : 1;
 
             // Calcul géométrique de la pastille de rappel
-            const pillText = `${reg.region} · ${formatMt(reg.emissions_mt_co2)} Mt`;
+            const pillText = `${reg.region} · ${formatMt(reg.emissions_mt_co2, 2)} Mt`;
             const pillW = Math.max(152, pillText.length * 6.8 + 26);
             const [cx, cy] = reg.calloutPos;
             const [ax, ay] = reg.anchor;
@@ -282,7 +280,7 @@ export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
                 tabIndex={0}
                 role="button"
                 aria-pressed={isSelected}
-                aria-label={`${reg.region} : ${formatMt(reg.emissions_mt_co2)} Mt CO₂, ${formatGwh(reg.consommation_gwh)} GWh`}
+                aria-label={`${reg.region} : ${formatMt(reg.emissions_mt_co2, 2)} Mt CO₂, ${formatGwh(reg.consommation_gwh)} GWh`}
                 className="cursor-pointer outline-none focus-visible:[&_.region-focus-halo]:opacity-100"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -290,7 +288,7 @@ export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
                 }}
                 onMouseEnter={() => onHoverRegion(reg.id)}
                 onMouseLeave={() => onHoverRegion(null)}
-                onFocus={() => onHoverRegion(reg.id)}
+                onFocus={() => onSelectRegion(reg.id)}
                 onBlur={() => onHoverRegion(null)}
                 onKeyDown={(e) => handleRegionKeyDown(e, index, reg.id)}
                 style={{ opacity, transition: 'opacity 160ms ease' }}
@@ -438,7 +436,7 @@ export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
                       fontWeight: 700,
                     }}
                   >
-                    {formatMt(reg.emissions_mt_co2)} Mt
+                    {formatMt(reg.emissions_mt_co2, 2)} Mt
                   </text>
                 </g>
               </g>
@@ -470,7 +468,7 @@ export const TunisiaMapStage: React.FC<TunisiaMapStageProps> = ({
           </span>
         </div>
         <span className="font-mono-tech text-[11.5px] font-semibold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums">
-          Total : {formatMt(totalMt)} Mt CO₂ · {formatGwh(totalGwh)} GWh
+          Total : {formatMt(totalMt, 2)} Mt CO₂ · {formatGwh(totalGwh)} GWh
         </span>
       </div>
     </section>

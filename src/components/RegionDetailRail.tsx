@@ -5,6 +5,7 @@ import {
   getRegionTone,
 } from '../data/tunisiaEmissions';
 import { ArrowUpDown, Check } from 'lucide-react';
+import { formatMt } from '../utils/format';
 
 interface RegionDetailRailProps {
   selectedRegionId: string | null;
@@ -18,9 +19,6 @@ function formatGwh(val: number): string {
   return val.toLocaleString('fr-FR');
 }
 
-function formatMt(val: number): string {
-  return val.toFixed(2);
-}
 
 export const RegionDetailRail: React.FC<RegionDetailRailProps> = ({
   selectedRegionId,
@@ -76,7 +74,7 @@ export const RegionDetailRail: React.FC<RegionDetailRailProps> = ({
               Émissions CO₂
             </div>
             <div className="font-mono-tech text-[16px] font-bold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums">
-              {formatMt(focusedRegion ? focusedRegion.emissions_mt_co2 : totalMt)}{' '}
+              {formatMt(focusedRegion ? focusedRegion.emissions_mt_co2 : totalMt, 2)}{' '}
               <span className="text-[11.5px] font-normal text-[#6f6961] dark:text-[#a69e92]">
                 Mt
               </span>
@@ -105,7 +103,7 @@ export const RegionDetailRail: React.FC<RegionDetailRailProps> = ({
                   .replace('.', ',')}{' '}
                 %
               </strong>{' '}
-              des émissions nationales ({formatMt(totalMt)} Mt CO₂).
+              des émissions nationales ({formatMt(totalMt, 2)} Mt CO₂).
             </>
           ) : (
             'Sélectionnez ou survolez une région sur la carte ou dans la liste pour comparer sa part.'
@@ -146,7 +144,7 @@ export const RegionDetailRail: React.FC<RegionDetailRailProps> = ({
               onClick={() => onSelectRegion(isSelected ? null : reg.id)}
               onMouseEnter={() => onHoverRegion(reg.id)}
               onMouseLeave={() => onHoverRegion(null)}
-              onFocus={() => onHoverRegion(reg.id)}
+              onFocus={() => onSelectRegion(reg.id)}
               onBlur={() => onHoverRegion(null)}
               className={`w-full text-left p-2.5 rounded-lg border transition-colors duration-150 cursor-pointer ${
                 isSelected
@@ -165,7 +163,7 @@ export const RegionDetailRail: React.FC<RegionDetailRailProps> = ({
                   <span className="truncate">{reg.region}</span>
                 </span>
                 <span className="font-mono-tech text-[12.5px] font-bold tabular-nums shrink-0">
-                  {formatMt(reg.emissions_mt_co2)} Mt CO₂
+                  {formatMt(reg.emissions_mt_co2, 2)} Mt CO₂
                 </span>
               </div>
 
@@ -207,7 +205,7 @@ export const RegionDetailRail: React.FC<RegionDetailRailProps> = ({
           <span>Total national</span>
         </div>
         <div className="font-mono-tech text-[12px] font-bold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums">
-          {formatGwh(totalGwh)} GWh · {formatMt(totalMt)} Mt CO₂
+          {formatGwh(totalGwh)} GWh · {formatMt(totalMt, 2)} Mt CO₂
         </div>
       </div>
     </aside>

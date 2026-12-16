@@ -5,6 +5,7 @@ import {
   getWorldTone,
 } from '../data/worldEmissions';
 import { ArrowUpDown, Check, Plane, Ship } from 'lucide-react';
+import { formatMt } from '../utils/format';
 
 interface WorldDetailRailProps {
   selectedItemId: string | null;
@@ -14,12 +15,6 @@ interface WorldDetailRailProps {
   onHoverItem: (itemId: string | null) => void;
 }
 
-function formatWorldMt(val: number): string {
-  return val.toLocaleString('fr-FR', {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
-}
 
 export const WorldDetailRail: React.FC<WorldDetailRailProps> = ({
   selectedItemId,
@@ -77,7 +72,7 @@ export const WorldDetailRail: React.FC<WorldDetailRailProps> = ({
               Émissions CO₂
             </div>
             <div className="font-mono-tech text-[16px] font-bold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums">
-              {formatWorldMt(focusedItem ? focusedItem.emissions_mt_co2 : totalMt)}{' '}
+              {formatMt(focusedItem ? focusedItem.emissions_mt_co2 : totalMt, 1)}{' '}
               <span className="text-[11.5px] font-normal text-[#6f6961] dark:text-[#a69e92]">
                 Mt
               </span>
@@ -110,7 +105,7 @@ export const WorldDetailRail: React.FC<WorldDetailRailProps> = ({
                   .replace('.', ',')}{' '}
                 %
               </strong>{' '}
-              du total mondial ({formatWorldMt(totalMt)} Mt CO₂ en {WORLD_EMISSIONS_RAW.annee}).
+              du total mondial ({formatMt(totalMt, 1)} Mt CO₂ en {WORLD_EMISSIONS_RAW.annee}).
             </>
           ) : (
             'Sélectionnez ou survolez une région sur la carte ou dans la liste pour comparer sa contribution mondiale.'
@@ -155,7 +150,7 @@ export const WorldDetailRail: React.FC<WorldDetailRailProps> = ({
               onClick={() => onSelectItem(isSelected ? null : item.id)}
               onMouseEnter={() => onHoverItem(item.id)}
               onMouseLeave={() => onHoverItem(null)}
-              onFocus={() => onHoverItem(item.id)}
+              onFocus={() => onSelectItem(item.id)}
               onBlur={() => onHoverItem(null)}
               className={`w-full text-left p-2.5 rounded-lg border transition-colors duration-150 cursor-pointer ${
                 isSelected
@@ -181,7 +176,7 @@ export const WorldDetailRail: React.FC<WorldDetailRailProps> = ({
                   <span className="truncate">{item.region}</span>
                 </span>
                 <span className="font-mono-tech text-[12.5px] font-bold tabular-nums shrink-0">
-                  {formatWorldMt(item.emissions_mt_co2)} Mt CO₂
+                  {formatMt(item.emissions_mt_co2, 1)} Mt CO₂
                 </span>
               </div>
 
@@ -227,7 +222,7 @@ export const WorldDetailRail: React.FC<WorldDetailRailProps> = ({
           <span>Total mondial ({WORLD_EMISSIONS_RAW.annee})</span>
         </div>
         <div className="font-mono-tech text-[12px] font-bold text-[#1d1b18] dark:text-[#f1ebe0] tabular-nums">
-          {formatWorldMt(totalMt)} Mt CO₂
+          {formatMt(totalMt, 1)} Mt CO₂
         </div>
       </div>
     </aside>

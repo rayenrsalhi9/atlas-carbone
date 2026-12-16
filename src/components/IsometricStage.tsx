@@ -11,7 +11,6 @@ import { getActorSpec } from '../engine/actors';
 import { ActorPill, FloatingTag } from '../engine/IsoPrimitives';
 import { StepBar } from './StepBar';
 import { Pause, Play, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 
 interface IsometricStageProps {
   module: Module;
@@ -284,6 +283,11 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
 }) => {
   const step = lesson.steps[stepIndex];
   const [selectedActorId, setSelectedActorId] = useState<string | null>(null);
+  const [reducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [activityVal, setActivityVal] = useState<number>(
     lesson.formulaSimulator?.activityDefault ?? 1000
   );
@@ -298,6 +302,12 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
       setFactorVal(lesson.formulaSimulator.factorDefault);
     }
   }, [lesson.id, lesson.formulaSimulator]);
+
+  useEffect(() => {
+    if (selectedActorId && !step.scene.on.includes(selectedActorId)) {
+      setSelectedActorId(null);
+    }
+  }, [selectedActorId, step.scene.on]);
 
   const { computedValues, effectiveStates } = useMemo(() => {
     const baseValues = { ...step.values };
@@ -326,6 +336,26 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
   const actorBoxes = useMemo(
     () => getActorBoxes(lesson.cast, effectiveStates, onSet),
     [lesson.cast, effectiveStates, onSet]
+  );
+
+  const smartFlowCurves = useMemo(
+    () =>
+      (step.scene.flux || []).map((flow) => ({
+        flow,
+        curve: computeSmartFlowCurve(flow, actorBoxes),
+      })),
+    [step.scene.flux, actorBoxes]
+  );
+
+  const actorSpecs = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(lesson.cast).map(([id, actor]) => [
+          id,
+          getActorSpec(actor.model, effectiveStates[id] ?? actor.state),
+        ])
+      ),
+    [lesson.cast, effectiveStates]
   );
 
   const sortedActors = useMemo(() => {
@@ -550,43 +580,44 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
             if (actor.kind === 'tag') return null;
             const isOn = onSet.has(actor.id);
             const state = effectiveStates[actor.id];
-            const spec = getActorSpec(actor.model, state);
+            const spec = actorSpecs[actor.id];
             const [ox, oy] = W(actor.x, actor.y, 0);
 
             return (
-              <motion.g
+              <g
                 key={actor.id}
-                initial={false}
-                animate={{
-                  opacity: isOn ? 1 : 0,
-                  y: isOn ? 0 : 8,
-                }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 style={{ pointerEvents: isOn ? 'auto' : 'none' }}
-                className="cursor-pointer"
+                opacity={isOn ? 1 : 0}
+                className={`cursor-pointer transition-opacity duration-300 ${isOn ? '' : 'pointer-events-none'}`}
+                tabIndex={isOn ? 0 : -1}
+                role="button"
+                aria-label={actor.label}
+                aria-pressed={selectedActorId === actor.id}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (isOn) setSelectedActorId(actor.id);
                 }}
+                onKeyDown={(e) => {
+                  if (!isOn || (e.key !== 'Enter' && e.key !== ' ')) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setSelectedActorId(actor.id);
+                }}
               >
                 <g transform={`translate(${ox} ${oy})`}>{spec.render(state)}</g>
-              </motion.g>
+              </g>
             );
           })}
 
           {/* Couche 2 : Flux périmètre-à-périmètre avec contournement des acteurs et étiquettes */}
-          {(step.scene.flux || []).map((flow, idx) => {
-            const curve = computeSmartFlowCurve(flow, actorBoxes);
+          {smartFlowCurves.map(({ flow, curve }, idx) => {
             if (!curve) return null;
             const style = FLOW_STYLES[flow.kind];
 
             return (
-              <motion.g
+              <g
                 key={`${flow.from}-${flow.to}-${idx}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-                className="pointer-events-none"
+                className="pointer-events-none course-panel-enter"
               >
                 {/* Halo papier pour détacher la courbe du fond */}
                 <path
@@ -618,12 +649,21 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
                 />
                 {/* Mobile animé confirmant le sens du trajet */}
                 {playing && (
-                  <circle r={2.8} fill={style.stroke} stroke="var(--stage-halo)" strokeWidth={0.9}>
-                    <animateMotion
-                      dur="2.2s"
-                      repeatCount="indefinite"
-                      path={curve.d}
-                    />
+                  <circle
+                    cx={reducedMotion ? curve.sx : undefined}
+                    cy={reducedMotion ? curve.sy : undefined}
+                    r={2.8}
+                    fill={style.stroke}
+                    stroke="var(--stage-halo)"
+                    strokeWidth={0.9}
+                  >
+                    {reducedMotion ? null : (
+                      <animateMotion
+                        dur="2.2s"
+                        repeatCount="indefinite"
+                        path={curve.d}
+                      />
+                    )}
                   </circle>
                 )}
                 {flow.label && (
@@ -653,7 +693,7 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
                     </text>
                   </g>
                 )}
-              </motion.g>
+              </g>
             );
           })}
 
@@ -665,11 +705,9 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
             if (actor.kind === 'tag') {
               const [tx, ty] = W(actor.x, actor.y, actor.z ?? 12);
               return (
-                <motion.g
+                <g
                   key={`tag-${actor.id}`}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.28 }}
+                  className="course-panel-enter"
                 >
                   <FloatingTag
                     label={actor.label || ''}
@@ -677,22 +715,19 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
                     y={ty}
                     tone={actor.tone}
                   />
-                </motion.g>
+                </g>
               );
             }
 
             if (!actor.label) return null;
-            const state = effectiveStates[actor.id];
-            const spec = getActorSpec(actor.model, state);
+            const spec = actorSpecs[actor.id];
             const [ox, oy] = W(actor.x, actor.y, 0);
             const [px, py] = spec.meta.pillPos;
 
             return (
-              <motion.g
+              <g
                 key={`pill-${actor.id}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
+                className="course-panel-enter"
               >
                 <ActorPill
                   label={actor.label}
@@ -701,20 +736,14 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
                   icon={actor.model}
                   selected={selectedActorId === actor.id}
                 />
-              </motion.g>
+              </g>
             );
           })}
         </svg>
 
         {/* Fiche d'inspection au clic */}
-        <AnimatePresence>
           {selectedActor && selectedActor.specs && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute bottom-3 right-3 w-[290px] p-3.5 rounded-xl bg-[#fbf6ef] dark:bg-[#24201c] border border-[#1d1b18] dark:border-[#594f44] shadow-md z-10"
+            <div className="course-panel-enter absolute bottom-3 right-3 w-[290px] p-3.5 rounded-xl bg-[#fbf6ef] dark:bg-[#24201c] border border-[#1d1b18] dark:border-[#594f44] shadow-md z-10"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -740,9 +769,8 @@ export const IsometricStage: React.FC<IsometricStageProps> = ({
               <p className="mt-1.5 text-[12.5px] leading-snug text-[#34302b] dark:text-[#d4ccc0]">
                 {selectedActor.specs.principle}
               </p>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
 
         {!selectedActor && (
           <div className="pointer-events-none absolute bottom-2.5 left-3 text-[11.5px] text-[#6f6961] dark:text-[#a69e92]">

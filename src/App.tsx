@@ -63,7 +63,19 @@ export default function App() {
   const [seenSteps, setSeenSteps] = useState<Record<string, number>>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
+      if (!raw) return {};
+      const parsed: unknown = JSON.parse(raw);
+      if (
+        !parsed ||
+        typeof parsed !== 'object' ||
+        Array.isArray(parsed) ||
+        !Object.values(parsed).every(
+          (value) => typeof value === 'number' && Number.isFinite(value)
+        )
+      ) {
+        return {};
+      }
+      return parsed as Record<string, number>;
     } catch {
       return {};
     }
@@ -88,7 +100,7 @@ export default function App() {
     setStepIdx(safeS);
     const targetHash = `#/${lesson.id}/${safeS + 1}`;
     if (window.location.hash !== targetHash) {
-      window.history.replaceState(null, '', targetHash);
+      window.history.pushState(null, '', targetHash);
     }
   }, []);
 
@@ -138,11 +150,6 @@ export default function App() {
 
   const handleHoverRegion = useCallback((regionId: string | null) => {
     setHoveredRegionId(regionId);
-    if (regionId) {
-      setExploredRegionIds((prev) =>
-        prev.includes(regionId) ? prev : [...prev, regionId]
-      );
-    }
   }, []);
 
   const handleSelectWorld = useCallback((itemId: string | null) => {
@@ -156,11 +163,6 @@ export default function App() {
 
   const handleHoverWorld = useCallback((itemId: string | null) => {
     setHoveredWorldId(itemId);
-    if (itemId) {
-      setExploredWorldIds((prev) =>
-        prev.includes(itemId) ? prev : [...prev, itemId]
-      );
-    }
   }, []);
 
   const handleChangeMapScope = useCallback((nextScope: MapScope) => {
@@ -173,7 +175,11 @@ export default function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (
+        target?.closest(
+          'button, a, input, select, textarea, [role="button"]'
+        )
+      ) return;
       if (isTunisiaMap) return;
 
       if (e.key === 'ArrowRight') {

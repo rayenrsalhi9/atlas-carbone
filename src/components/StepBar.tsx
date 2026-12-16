@@ -37,6 +37,7 @@ export const StepBar: React.FC<StepBarProps> = ({
               <li className="shrink-0">
                 <button
                   type="button"
+                  aria-current={isActive ? 'step' : undefined}
                   onClick={() => onSelectStep(idx)}
                   className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-[12px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive

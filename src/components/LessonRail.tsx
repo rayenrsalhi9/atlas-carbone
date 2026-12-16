@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { ChapterKind, Lesson } from '../types/course';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 
 interface LessonRailProps {
@@ -48,14 +47,9 @@ export const LessonRail: React.FC<LessonRailProps> = ({
       aria-label="Explication de l'étape"
       className="border-t lg:border-t-0 lg:border-l border-[#c6bbac] dark:border-[#3d362e] bg-[#f9f2e8] dark:bg-[#24201c] px-5 py-5 overflow-y-auto h-full flex flex-col transition-colors duration-150"
     >
-      <AnimatePresence mode="wait">
-        <motion.div
+        <div
           key={`${lesson.id}-${stepIndex}`}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="flex-1"
+          className="course-panel-enter flex-1"
         >
           {/* Kicker éditorial épuré sans pill statique ni majuscules forcées */}
           <div className="flex items-center gap-2 text-[12px] text-[#6f6961] dark:text-[#a69e92] mb-2.5">
@@ -236,8 +230,7 @@ export const LessonRail: React.FC<LessonRailProps> = ({
               </ul>
             </div>
           )}
-        </motion.div>
-      </AnimatePresence>
+        </div>
     </aside>
   );
 };

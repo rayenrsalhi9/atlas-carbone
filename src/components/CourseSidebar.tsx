@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Lesson, Module } from '../types/course';
 import { ChevronDown, ChevronRight, Check, Folder, FileText } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 
 interface CourseSidebarProps {
   modules: Module[];
@@ -109,15 +108,8 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                 </span>
               </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.ul
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden ml-4 pl-3 pr-0.5 py-1.5 space-y-1.5 border-l border-[#c6bbac] dark:border-[#3d362e]"
-                  >
+              {isOpen && (
+                  <ul className="course-panel-enter overflow-hidden ml-4 pl-3 pr-0.5 py-1.5 space-y-1.5 border-l border-[#c6bbac] dark:border-[#3d362e]">
                     {modLessons.map((lesson) => {
                       const isActive = lesson.id === activeLessonId;
                       const seen = Math.min(seenSteps[lesson.id] || 0, lesson.steps.length);
@@ -172,9 +164,8 @@ export const CourseSidebar: React.FC<CourseSidebarProps> = ({
                         </li>
                       );
                     })}
-                  </motion.ul>
-                )}
-              </AnimatePresence>
+                  </ul>
+              )}
             </div>
           );
         })}
