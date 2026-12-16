@@ -134,7 +134,7 @@ export default function App() {
 
   useEffect(() => {
     const step = activeLesson.steps[stepIdx];
-    document.title = `${step.title} · Atlas Carbone`;
+    document.title = `${step.title} · Oubeid Allah Fadhel`;
   }, [activeLesson, stepIdx]);
 
   const isTunisiaMap = activeLesson.interactiveMap === 'tunisia';

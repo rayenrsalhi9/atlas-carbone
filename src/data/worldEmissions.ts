@@ -195,7 +195,7 @@ export const WORLD_REGIONS: WorldRegionItem[] = [
   },
 ];
 
-/** Palette 3 niveaux cohérente avec la carte Tunisie et le thème papier Atlas Carbone */
+/** Palette 3 niveaux cohérente avec la carte Tunisie et le thème papier de l'application */
 export function getWorldTone(emissionsMt: number): {
   fill: string;
   hoverFill: string;

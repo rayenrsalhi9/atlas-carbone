@@ -34,7 +34,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         className="inline-flex items-center gap-2.5 text-[15px] font-bold tracking-tight text-[#1d1b18] dark:text-[#f1ebe0] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1b18] dark:focus-visible:outline-[#f1ebe0] rounded"
       >
         <BrandLogo size={26} />
-        <span>Atlas Carbone</span>
+        <span className="text-[12px]">Oubeid Allah Fadhel</span>
       </a>
 
       {/* Zone 2 : Navigation des modules */}

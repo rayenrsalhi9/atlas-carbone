@@ -1,4 +1,4 @@
-# Atlas Carbone
+# Oubeid Allah Fadhel
 
 Cours visuel interactif en français pour comprendre un bilan carbone : les trois
 scopes, le MACF (CBAM), la formule de calcul des émissions et les cartes

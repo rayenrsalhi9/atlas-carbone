@@ -133,7 +133,7 @@ export const TUNISIA_REGIONS: TunisiaRegionData[] = TUNISIA_EMISSIONS_RAW.region
   })
 );
 
-/** Retourne une teinte papier/choropleth fidèle à la palette Atlas Carbone */
+/** Retourne une teinte papier/choropleth fidèle à la palette de l'application */
 export function getRegionTone(emissionsMt: number): {
   fill: string;
   hoverFill: string;

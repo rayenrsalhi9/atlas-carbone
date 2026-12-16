@@ -15,7 +15,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <main className="min-h-screen grid place-items-center p-6 text-center">
           <div>
-            <h1 className="text-xl font-bold">Impossible d'afficher Atlas Carbone</h1>
+            <h1 className="text-xl font-bold">Impossible d'afficher Oubeid Allah Fadhel</h1>
             <button
               type="button"
               onClick={() => window.location.reload()}

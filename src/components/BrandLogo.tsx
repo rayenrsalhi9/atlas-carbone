@@ -6,7 +6,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Emblème géométrique Atlas Carbone (Énergies & Mécatronique) :
+ * Emblème géométrique du cours (Énergies & Mécatronique) :
  * couronne dentée mécatronique à 6 lobes (#f6cd82), noyau de précision (#cfe3b2)
  * et impulsion énergétique centrale (#1d1b18), avec ombre tactile encre.
  */
