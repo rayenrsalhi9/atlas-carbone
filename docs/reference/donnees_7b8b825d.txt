@@ -1,0 +1,67 @@
+A. Les trois Scopes du bilan carbone
+Scope 1
+Émissions directes
+
+Sources détenues ou contrôlées par l’entreprise :
+- Combustion fixe : chaudières, fours, groupes électrogènes.
+- Combustion mobile : voitures, camions, engins.
+- Procédés industriels : réactions chimiques, cimenterie, métallurgie.
+- Émissions fugitives : fuites de réfrigérants, climatisation.
+  
+  Scope 2
+  Émissions indirectes liées à l’énergie achetée
+- Électricité achetée.
+- Vapeur achetée.
+- Chaleur et froid achetés.
+- Calcul selon les méthodes Location-based et Market-based, lorsque les données nécessaires existent.
+  
+  Scope 3
+  Autres émissions indirectes
+  
+  Les 15 catégories du GHG Protocol :
+1. Achats de biens et services.
+2. Biens d'équipement.
+3. Activités liées aux combustibles et à l'énergie non incluses dans les Scopes 1 et 2.
+4. Transport et distribution amont.
+5. Déchets générés.
+6. Déplacements professionnels.
+7. Déplacements domicile-travail.
+8. Actifs loués en amont.
+9. Transport et distribution aval.
+10. Transformation des produits vendus.
+11. Utilisation des produits vendus.
+12. Fin de vie des produits vendus.
+13. Actifs loués en aval.
+14. Franchises.
+15. Investissements
+
+-------------------------------------------------------
+
+Le terme officiel français est MACF : Mécanisme d'Ajustement Carbone aux Frontières. En anglais : CBAM.
+
+Il faut prévoir un espace spécifique avec :
+- Identification de l'entreprise et de l'installation industrielle.
+- Pays de production et pays de destination.
+- Type de produit et code douanier CN.
+- Quantité produite et exportée.
+- Matières premières et précurseurs.
+- Consommation d'électricité et de combustibles.
+- Émissions directes et indirectes selon la méthode applicable.
+- Émissions incorporées par tonne de produit.
+- Calcul des émissions spécifiques du produit.
+- Documents justificatifs et rapports.
+Secteurs concernés par le MACF :
+- Ciment.
+- Fer et acier.
+- Aluminium.
+- Engrais.
+- Électricité.
+- Hydrogène
+
+-----------------------------------------------------
+
+B. Formules de calcul
+La formule générale de la plateforme:
+Émissions = Donnée d'activités*Facteur d'émission
+
+-----------------------------------------------------

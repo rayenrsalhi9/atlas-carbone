@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas Carbone : Comprendre un bilan carbone</title>
+    <meta
+      name="description"
+      content="Cours visuel interactif en français : scopes 1, 2, 3 du bilan carbone, MACF (CBAM) et formule de calcul des émissions."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#f4ebe0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Atlas Carbone" />
+    <meta property="og:title" content="Atlas Carbone : Comprendre un bilan carbone" />
+    <meta
+      property="og:description"
+      content="Cours visuel interactif en français : scopes 1, 2, 3 du bilan carbone, MACF (CBAM) et formule de calcul des émissions."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Runs before first paint so the dark theme never flashes. External file, not
+         inline, so the site can enforce a strict Content-Security-Policy. -->
+    <script src="/theme-init.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

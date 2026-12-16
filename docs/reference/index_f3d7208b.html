@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Carbone — comprendre un bilan carbone</title>
+<meta name="description" content="Cours visuel en français : scopes 1, 2, 3 et mécanisme d'ajustement carbone aux frontières, expliqués étape par étape.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#/scope-1/1">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path d="M4 24 16 8l12 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+      <circle cx="16" cy="23" r="3.2" fill="#f6cd82" stroke="currentColor" stroke-width="1.6"></circle>
+    </svg>
+    <span>Atlas <em>Carbone</em></span>
+  </a>
+  <p class="top__tag">Comprendre un bilan carbone, du périmètre au calcul</p>
+  <p class="top__meta" id="topMeta"></p>
+</header>
+
+<main class="shell">
+
+  <aside class="side" id="side" aria-label="Sommaire du cours"></aside>
+
+  <section class="stage" aria-label="Schéma de la leçon">
+    <p class="crumbs" id="crumbs"></p>
+    <h1 class="stage__title" id="lessonTitle"></h1>
+    <p class="stage__summary" id="lessonSummary"></p>
+
+    <div class="stage__bar">
+      <div class="metrics" id="metrics"></div>
+      <div class="tools">
+        <button type="button" class="btn" id="play">Pause</button>
+        <button type="button" class="btn" id="replay">Rejouer</button>
+      </div>
+    </div>
+
+    <div class="frame" id="frame"></div>
+
+    <div class="legend" id="legend"></div>
+    <ol class="steps" id="stepbar" aria-label="Étapes de la leçon"></ol>
+  </section>
+
+  <section class="rail" id="rail" aria-label="Explication"></section>
+
+</main>
+
+<script src="data/cours.js"></script>
+<script src="moteur.js"></script>
+</body>
+</html>
