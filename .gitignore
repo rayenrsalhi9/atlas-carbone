@@ -3,9 +3,6 @@ dist/
 coverage/
 *.tsbuildinfo
 
-# AI Studio session artefacts
-.aistudio/
-
 # Cloudflare / Wrangler
 .wrangler/
 
