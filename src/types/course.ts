@@ -48,7 +48,6 @@ export interface CastActor {
   y: number;
   z?: number;
   label?: string;
-  sublabel?: string;
   tone?: ActorTone;
   state?: ActorState;
   specs?: {
@@ -130,7 +129,6 @@ export interface FormulaParams {
 export interface Lesson {
   id: string;
   moduleId: string;
-  num: string;
   title: string;
   short: string;
   summary: string;
@@ -155,10 +153,6 @@ export interface Module {
 }
 
 export interface Curriculum {
-  meta: {
-    title: string;
-    subtitle: string;
-  };
   modules: Module[];
   lessons: Lesson[];
 }

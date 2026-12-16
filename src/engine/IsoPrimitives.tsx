@@ -195,7 +195,7 @@ export const IsoWheel: React.FC<{ x: number; y: number; z: number; r?: number }>
 };
 
 /** 24x24 crisp vector icon paths used inside label pills & legend */
-export const ACTOR_GLYPHS: Record<ActorModel | 'default', React.ReactNode> = {
+const ACTOR_GLYPHS: Record<ActorModel | 'default', React.ReactNode> = {
   factory: (
     <>
       <path d="M3 21V12l5 3V12l5 3V7l8 5v9" />

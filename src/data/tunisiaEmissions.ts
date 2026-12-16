@@ -138,14 +138,12 @@ export function getRegionTone(emissionsMt: number): {
   fill: string;
   hoverFill: string;
   bandLabel: string;
-  badgeBg: string;
 } {
   if (emissionsMt >= 2.5) {
     return {
       fill: '#f3c1a5',
       hoverFill: '#ebaa84',
       bandLabel: 'Élevé (> 2,5 Mt)',
-      badgeBg: '#f3c1a5',
     };
   }
   if (emissionsMt >= 1.5) {
@@ -153,13 +151,11 @@ export function getRegionTone(emissionsMt: number): {
       fill: '#f6cd82',
       hoverFill: '#efc064',
       bandLabel: 'Intermédiaire (1,5 à 2,5 Mt)',
-      badgeBg: '#f6cd82',
     };
   }
   return {
     fill: '#cfe3b2',
     hoverFill: '#bdd798',
     bandLabel: 'Modéré (< 1,5 Mt)',
-    badgeBg: '#cfe3b2',
   };
 }

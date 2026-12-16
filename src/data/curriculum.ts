@@ -1,10 +1,6 @@
-import { Curriculum } from '../types/course';
+import type { Curriculum } from '../types/course';
 
 export const CURRICULUM: Curriculum = {
-  meta: {
-    title: 'Atlas Carbone',
-    subtitle: 'Comprendre un bilan carbone, du périmètre au calcul',
-  },
   modules: [
     {
       id: 'les-trois-scopes',
@@ -40,7 +36,6 @@ export const CURRICULUM: Curriculum = {
     {
       id: 'scope-1',
       moduleId: 'les-trois-scopes',
-      num: '01',
       title: 'Scope 1 : Émissions directes',
       short: 'Scope 1',
       summary: 'Les sources détenues ou contrôlées par l’entreprise : combustion fixe, mobile, procédés et fuites.',
@@ -273,7 +268,6 @@ export const CURRICULUM: Curriculum = {
     {
       id: 'scope-2',
       moduleId: 'les-trois-scopes',
-      num: '02',
       title: 'Scope 2 : Énergie achetée',
       short: 'Scope 2',
       summary: 'Émissions indirectes liées à l’électricité, la vapeur, la chaleur et le froid achetés.',
@@ -508,7 +502,6 @@ export const CURRICULUM: Curriculum = {
     {
       id: 'scope-3',
       moduleId: 'les-trois-scopes',
-      num: '03',
       title: 'Scope 3 : Autres émissions indirectes',
       short: 'Scope 3',
       summary: 'Toutes les autres émissions indirectes, structurées selon les 15 catégories du GHG Protocol.',
@@ -733,7 +726,6 @@ export const CURRICULUM: Curriculum = {
     {
       id: 'macf-declaration',
       moduleId: 'macf',
-      num: '04',
       title: 'MACF (CBAM) : Secteurs et espace dédié',
       short: 'MACF',
       summary: 'Mécanisme d’Ajustement Carbone aux Frontières : les 6 secteurs concernés et les 10 rubriques à prévoir.',
@@ -970,7 +962,6 @@ export const CURRICULUM: Curriculum = {
     {
       id: 'formule-calcul',
       moduleId: 'formules',
-      num: '05',
       title: 'La formule générale de la plateforme',
       short: 'Formule',
       summary: 'Comprendre et tester la formule générale : Émissions = Donnée d’activité × Facteur d’émission.',
@@ -1125,7 +1116,6 @@ export const CURRICULUM: Curriculum = {
     {
       id: 'emission-co2-region',
       moduleId: 'emissions-region',
-      num: '06',
       title: 'Émission CO₂ par région',
       short: 'National & International',
       summary: 'Explorez les émissions de CO₂ par région en Tunisie (échelle nationale) ou dans le monde en 2023 (échelle internationale).',

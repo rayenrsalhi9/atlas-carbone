@@ -175,10 +175,12 @@ const WORLD_GEOMETRY: Record<
 };
 
 export const WORLD_REGIONS: WorldRegionItem[] = [
-  ...WORLD_EMISSIONS_RAW.regions.map((entry) => ({
-    ...entry,
-    ...WORLD_GEOMETRY[entry.region],
-  })),
+  ...WORLD_EMISSIONS_RAW.regions
+    .map((entry) => ({
+      ...entry,
+      ...WORLD_GEOMETRY[entry.region],
+    }))
+    .filter((r): r is WorldRegionItem => Boolean(r.paths?.length)),
   {
     id: 'transport-international',
     region: WORLD_EMISSIONS_RAW.emissions_internationales.region,
